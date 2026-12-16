@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge Studio — Exam Form Presets, Image Resizer &amp; PDF Toolkit</title>
+  <meta name="description" content="One-click photo, signature, and PDF formatter for MHT-CET, JEE Main, NEET UG, CUET, GATE, UPSC, SSC, IBPS, MahaDBT, NSDL PAN Card, and Passport Seva." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --border: #d1d5db;
+      --border-light: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .privacy-pill {
+      font-size: 0.8rem;
+      color: var(--success-text);
+      background: var(--success-bg);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    /* Layout Container */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Tool Tabs */
+    .tool-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tool-tab {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-tab:hover {
+      border-color: #9ca3af;
+    }
+
+    .tool-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .tool-tab-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .tool-tab.active .tool-tab-title {
+      color: var(--accent);
+    }
+
+    .tool-tab-desc {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Workspace Card */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      display: none;
+    }
+
+    .workspace.active {
+      display: block;
+    }
+
+    .ws-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .ws-header h2 {
+      font-size: 1.22rem;
+      font-weight: 600;
+    }
+
+    .ws-header p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Search + Filter Controls for Portals */
+    .portal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .portal-search {
+      flex: 1 1 260px;
+      max-width: 380px;
+      height: 38px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .portal-search:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .portal-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-chip {
+      padding: 0.36rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.65rem;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-card {
+      border: 1px solid var(--border-light);
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 0.75rem 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .preset-card:hover {
+      border-color: #93c5fd;
+      background: #f8faff;
+    }
+
+    .preset-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .preset-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .preset-card.selected .preset-tag {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .preset-fmt {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .preset-fmt.jpg {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .preset-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .preset-spec {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 0.18rem;
+    }
+
+    .spec-banner {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Dropzone */
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 1.65rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .upload-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .file-status {
+      margin-top: 0.45rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select,
+    .field input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .field input[type="color"] {
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    /* Results */
+    .result-panel {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.25rem;
+      display: none;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .canvas-stage {
+      background-image: linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+                        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+                        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      overflow: auto;
+    }
+
+    .canvas-stage img,
+    .canvas-stage canvas {
+      max-width: 100%;
+      max-height: 420px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      background: #fff;
+    }
+
+    #cropCanvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* PDF List */
+    .pdf-list {
+      list-style: none;
+      margin-bottom: 1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .pdf-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      font-size: 0.88rem;
+    }
+
+    .pdf-item-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .mini-btn {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #f3f4f6;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      max-width: 1200px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+
+    .info-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--surface);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">PF</span>
+        <span>PixelForge Studio</span>
+      </a>
+      <span class="privacy-pill">100% Client-Side • Files Never Leave Your Device</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Student Exam, University &amp; Government Form Toolkit</h1>
+    <p>Search and select any portal preset (MHT-CET, JEE Main, NEET UG, CUET, GATE, UPSC, SSC, IBPS, MahaDBT, University Admissions, NSDL PAN, Passport Seva) to auto-format photos, signatures, or PDF documents to exact portal specifications.</p>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Tool Navigation Tabs -->
+    <div class="tool-nav" role="tablist">
+      <button class="tool-tab active" onclick="switchTool('tool-portals', this)">
+        <span class="tool-tab-title">1. Form &amp; Exam Presets</span>
+        <span class="tool-tab-desc">MHT-CET, JEE, NEET, PAN, Univ</span>
+      </button>
+      <button class="tool-tab" onclick="switchTool('tool-resize', this)">
+        <span class="tool-tab-title">2. Custom Resize &amp; KB</span>
+        <span class="tool-tab-desc">Manual pixels or exact KB target</span>
+      </button>
+      <button class="tool-tab" onclick="switchTool('tool-passport', this)">
+        <span class="tool-tab-title">3. Passport Photo Sheet</span>
+        <span class="tool-tab-desc">35×45mm / 2×2in print sheets</span>
+      </button>
+      <button class="tool-tab" onclick="switchTool('tool-crop', this)">
+        <span class="tool-tab-title">4. Crop, Rotate &amp; Flip</span>
+        <span class="tool-tab-desc">Interactive drag crop &amp; rotate</span>
+      </button>
+      <button class="tool-tab" onclick="switchTool('tool-convert', this)">
+        <span class="tool-tab-title">5. Format Converter</span>
+        <span class="tool-tab-desc">JPG, PNG &amp; WebP conversion</span>
+      </button>
+      <button class="tool-tab" onclick="switchTool('tool-pdf', this)">
+        <span class="tool-tab-title">6. Images to PDF</span>
+        <span class="tool-tab-desc">Merge multiple scans into 1 PDF</span>
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 1: OFFICIAL PORTAL & EXAM FORM PRESETS               -->
+    <!-- ========================================================= -->
+    <section id="tool-portals" class="workspace active">
+      <div class="ws-header">
+        <h2>One-Click Exam, University &amp; Portal Presets (35+ Forms)</h2>
+        <p>Search or pick your target portal below, then upload either an <strong>Image (JPG/PNG)</strong> or an existing <strong>PDF file</strong>. It automatically converts and compresses to the exact KB limit.</p>
+      </div>
+
+      <!-- Search + Category Filter -->
+      <div class="portal-toolbar">
+        <input
+          type="text"
+          id="presetSearchInput"
+          class="portal-search"
+          placeholder="Search form name (e.g., MHT CET, NEET, JEE, PAN, UPSC, MahaDBT)..."
+          oninput="renderPresetCards()"
+        />
+        <span id="presetCountLabel" style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 600;"></span>
+      </div>
+
+      <div class="portal-filter-bar" id="portalFilters">
+        <button class="filter-chip active" data-cat="all" onclick="filterPresets('all', this)">All Portals</button>
+        <button class="filter-chip" data-cat="cet" onclick="filterPresets('cet', this)">MHT-CET &amp; State CET</button>
+        <button class="filter-chip" data-cat="nta" onclick="filterPresets('nta', this)">JEE Main / NEET / CUET / GATE</button>
+        <button class="filter-chip" data-cat="univ" onclick="filterPresets('univ', this)">University &amp; MahaDBT</button>
+        <button class="filter-chip" data-cat="govt" onclick="filterPresets('govt', this)">UPSC / SSC / Banking / RRB</button>
+        <button class="filter-chip" data-cat="pan" onclick="filterPresets('pan', this)">PAN Card / Passport / DL</button>
+      </div>
+
+      <!-- Clickable Portal Preset Cards -->
+      <div class="preset-grid" id="presetGrid"></div>
+
+      <!-- Selected Portal Specification Banner -->
+      <div class="spec-banner" id="selectedPresetBanner">
+        <div>
+          <strong>Selected Portal:</strong> <span id="bannerTitle">MHT-CET — Applicant Photograph</span>
+        </div>
+        <div>
+          <strong>Portal Requirement:</strong> <span id="bannerSpecs">200 × 230 px • JPG • 15 KB to 50 KB</span>
+        </div>
+      </div>
+
+      <!-- Upload Image OR Existing PDF -->
+      <div class="upload-box">
+        <input type="file" id="ptFile" accept="image/*,application/pdf" />
+        <div class="upload-title">Upload Photo, Signature, Marksheet Scan, or Existing PDF</div>
+        <div class="upload-sub">Accepts JPG, PNG, WebP, or PDF — automatically converts to the portal's required JPG or PDF</div>
+        <div class="file-status" id="ptFileStatus"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="processPortalPreset()">Format &amp; Compress for Selected Portal</button>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="result-panel" id="ptResult">
+        <div class="stats-bar">
+          <span id="ptStatsText"></span>
+          <a id="ptDownloadBtn" class="btn btn-success" download="portal-ready-file">Download Ready File</a>
+        </div>
+        <div class="canvas-stage" id="ptPreviewStage">
+          <img id="ptPreviewImg" alt="Portal ready preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 2: CUSTOM IMAGE RESIZER & EXACT KB COMPRESSOR        -->
+    <!-- ========================================================= -->
+    <section id="tool-resize" class="workspace">
+      <div class="ws-header">
+        <h2>Custom Image Resizer &amp; Exact KB Compressor</h2>
+        <p>Manually set pixel width/height or enter a custom target KB limit for any website.</p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="rsFile" accept="image/*" />
+        <div class="upload-title">Click to select an image or drag and drop here</div>
+        <div class="upload-sub">Supports JPG, PNG, WebP, BMP</div>
+        <div class="file-status" id="rsFileStatus"></div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="rsPreset">Quick Size Preset</label>
+          <select id="rsPreset" onchange="applyResizePreset()">
+            <option value="custom">Custom Dimensions</option>
+            <option value="200x230">Exam Form Photo (200 × 230 px)</option>
+            <option value="140x60">Exam Signature (140 × 60 px)</option>
+            <option value="1080x1080">Square Post (1080 × 1080 px)</option>
+            <option value="1920x1080">Full HD (1920 × 1080 px)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rsWidth">Width (pixels)</label>
+          <input type="number" id="rsWidth" min="1" placeholder="e.g. 800" oninput="syncAspect('w')" />
+        </div>
+        <div class="field">
+          <label for="rsHeight">Height (pixels)</label>
+          <input type="number" id="rsHeight" min="1" placeholder="e.g. 600" oninput="syncAspect('h')" />
+        </div>
+        <div class="field">
+          <label for="rsTargetKB">Target Max Size (KB) — Optional</label>
+          <input type="number" id="rsTargetKB" min="5" placeholder="e.g. 50 (leave blank for manual)" />
+        </div>
+        <div class="field">
+          <label for="rsFormat">Output Format</label>
+          <select id="rsFormat">
+            <option value="image/jpeg">JPG (.jpg) — Best for KB control</option>
+            <option value="image/webp">WebP (.webp) — Smallest size</option>
+            <option value="image/png">PNG (.png) — Lossless</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rsQuality">Manual Quality: <span id="rsQLabel">85</span>%</label>
+          <input type="range" id="rsQuality" min="10" max="100" value="85" oninput="document.getElementById('rsQLabel').textContent = this.value" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="rsLockRatio" checked />
+        <span>Lock aspect ratio (prevent image stretching)</span>
+      </label>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="runResize()">Process Image</button>
+      </div>
+
+      <div class="result-panel" id="rsResult">
+        <div class="stats-bar">
+          <span id="rsStatsText"></span>
+          <a id="rsDownloadBtn" class="btn btn-success" download="resized-image.jpg">Download Image</a>
+        </div>
+        <div class="canvas-stage">
+          <img id="rsPreviewImg" alt="Resized preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 3: PASSPORT & ID PHOTO STUDIO                        -->
+    <!-- ========================================================= -->
+    <section id="tool-passport" class="workspace">
+      <div class="ws-header">
+        <h2>Passport &amp; ID Photo Print Sheet Maker</h2>
+        <p>Generate standard 300 DPI passport photos or a multi-copy printable sheet with cutting borders.</p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="ppFile" accept="image/*" />
+        <div class="upload-title">Upload portrait photo</div>
+        <div class="upload-sub">Front-facing photo with clear lighting works best</div>
+        <div class="file-status" id="ppFileStatus"></div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="ppStandard">Photo Standard (300 DPI)</label>
+          <select id="ppStandard">
+            <option value="413x531">India / UK / EU (35 × 45 mm)</option>
+            <option value="600x600">US / India Visa (2 × 2 inch)</option>
+            <option value="354x472">30 × 40 mm Standard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ppLayout">Export Layout</label>
+          <select id="ppLayout">
+            <option value="single">Single Digital Photo</option>
+            <option value="sheet6">6-Photo Print Sheet (3 × 2 Grid)</option>
+            <option value="sheet8">8-Photo Print Sheet (4 × 2 Grid)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ppBgColor">Background Fill (for transparent PNGs)</label>
+          <input type="color" id="ppBgColor" value="#ffffff" />
+        </div>
+        <div class="field">
+          <label for="ppZoom">Face Zoom: <span id="ppZoomVal">100</span>%</label>
+          <input type="range" id="ppZoom" min="100" max="180" value="100" oninput="document.getElementById('ppZoomVal').textContent = this.value; renderPassport();" />
+        </div>
+        <div class="field">
+          <label for="ppOffsetY">Vertical Position: <span id="ppYVal">0</span>px</label>
+          <input type="range" id="ppOffsetY" min="-150" max="150" value="0" oninput="document.getElementById('ppYVal').textContent = this.value; renderPassport();" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="renderPassport()">Generate Passport Photo</button>
+      </div>
+
+      <div class="result-panel" id="ppResult">
+        <div class="stats-bar">
+          <span id="ppStatsText">Ready at 300 DPI print resolution</span>
+          <a id="ppDownloadBtn" class="btn btn-success" download="passport-photo.jpg">Download High-Res JPG</a>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="ppCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 4: INTERACTIVE CROP, ROTATE & FLIP                   -->
+    <!-- ========================================================= -->
+    <section id="tool-crop" class="workspace">
+      <div class="ws-header">
+        <h2>Crop, Rotate &amp; Flip Image</h2>
+        <p>Click and drag directly on the image below to select your crop area, or rotate/flip before exporting.</p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="crFile" accept="image/*" />
+        <div class="upload-title">Select an image to crop or rotate</div>
+        <div class="upload-sub">Drag mouse or finger across the image to mark crop selection</div>
+        <div class="file-status" id="crFileStatus"></div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 1rem;">
+        <button class="btn btn-secondary" onclick="transformCropImage('rotateL')">Rotate Left 90°</button>
+        <button class="btn btn-secondary" onclick="transformCropImage('rotateR')">Rotate Right 90°</button>
+        <button class="btn btn-secondary" onclick="transformCropImage('flipH')">Flip Horizontal</button>
+        <button class="btn btn-secondary" onclick="transformCropImage('flipV')">Flip Vertical</button>
+        <button class="btn btn-secondary" onclick="resetCropSelection()">Reset Selection</button>
+        <button class="btn btn-primary" onclick="applyCropExport()">Crop &amp; Prepare Download</button>
+      </div>
+
+      <div class="canvas-stage" id="cropStage" style="display:none;">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+
+      <div class="result-panel" id="crResult">
+        <div class="stats-bar">
+          <span id="crStatsText"></span>
+          <a id="crDownloadBtn" class="btn btn-success" download="cropped-image.png">Download Cropped Image</a>
+        </div>
+        <div class="canvas-stage">
+          <img id="crPreviewImg" alt="Cropped result" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 5: IMAGE FORMAT CONVERTER                            -->
+    <!-- ========================================================= -->
+    <section id="tool-convert" class="workspace">
+      <div class="ws-header">
+        <h2>Image Format Converter</h2>
+        <p>Convert images cleanly between JPG, PNG, and WebP formats without uploading to external servers.</p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="cvFile" accept="image/*" />
+        <div class="upload-title">Choose image file to convert</div>
+        <div class="upload-sub">Supports JPG, PNG, WebP, GIF, BMP</div>
+        <div class="file-status" id="cvFileStatus"></div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="cvFormat">Convert To</label>
+          <select id="cvFormat">
+            <option value="image/jpeg">JPG (.jpg)</option>
+            <option value="image/png">PNG (.png)</option>
+            <option value="image/webp">WebP (.webp)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cvQuality">Compression Quality (JPG/WebP): <span id="cvQVal">92</span>%</label>
+          <input type="range" id="cvQuality" min="20" max="100" value="92" oninput="document.getElementById('cvQVal').textContent = this.value" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="runConvert()">Convert Format</button>
+      </div>
+
+      <div class="result-panel" id="cvResult">
+        <div class="stats-bar">
+          <span id="cvStatsText"></span>
+          <a id="cvDownloadBtn" class="btn btn-success" download="converted.jpg">Download Converted File</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOOL 6: MULTI-IMAGE TO PDF BUILDER                        -->
+    <!-- ========================================================= -->
+    <section id="tool-pdf" class="workspace">
+      <div class="ws-header">
+        <h2>Images to PDF Compiler</h2>
+        <p>Select multiple scans or photos, arrange them in page order, and download a single A4 PDF document.</p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="pdfFiles" accept="image/*" multiple />
+        <div class="upload-title">Select one or more images (Ctrl/Shift to select multiple)</div>
+        <div class="upload-sub">Each image is placed cleanly onto its own A4 page</div>
+        <div class="file-status" id="pdfFileStatus"></div>
+      </div>
+
+      <ul class="pdf-list" id="pdfList"></ul>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="pdfOrientation">Page Orientation</label>
+          <select id="pdfOrientation">
+            <option value="p">Portrait (Vertical A4)</option>
+            <option value="l">Landscape (Horizontal A4)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pdfMargin">Page Margin</label>
+          <select id="pdfMargin">
+            <option value="10">Standard Margin (10 mm)</option>
+            <option value="0">Full Bleed (0 mm)</option>
+            <option value="20">Wide Margin (20 mm)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pdfFilename">Output PDF File Name</label>
+          <input type="text" id="pdfFilename" value="compiled-document" placeholder="document-name" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="buildPDF()">Generate &amp; Download PDF</button>
+        <button class="btn btn-secondary" onclick="clearPDFList()">Clear All Files</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <h3>35+ Student &amp; Citizen Presets</h3>
+      <p>Covers MHT-CET, JEE Main, NEET UG, CUET, GATE, UPSC, SSC, IBPS, MahaDBT, University admissions, PAN Card, and Passport Seva.</p>
+    </div>
+    <div class="info-card">
+      <h3>Image or PDF Input Supported</h3>
+      <p>Upload either a raw photo scan or an existing oversized PDF file—both are automatically calibrated under the portal's KB ceiling.</p>
+    </div>
+    <div class="info-card">
+      <h3>Zero Server Uploads</h3>
+      <p>All resizing, cropping, and PDF compression runs locally in your browser. Marksheets, IDs, and photos never leave your device.</p>
+    </div>
+  </section>
+
+  <footer>
+    PixelForge Studio • Fast, Client-Side Exam Form, Image &amp; PDF Utilities
+  </footer>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    /* ============================================================
+       SHARED HELPERS & NAVIGATION
+    ============================================================ */
+    function switchTool(panelId, btn) {
+      document.querySelectorAll('.workspace').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tool-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function fileToImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function pdfFileToCanvases(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const canvases = [];
+      for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.6 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        canvases.push(canvas);
+      }
+      return canvases;
+    }
+
+    function formatKB(bytes) {
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    function dataUrlByteSize(dataUrl) {
+      const base64 = dataUrl.split(',')[1] || '';
+      return Math.round((base64.length * 3) / 4);
+    }
+
+    /* ============================================================
+       1. OFFICIAL PORTAL & EXAM FORM PRESETS (35+ FORMS)
+    ============================================================ */
+    const PORTAL_PRESETS = [
+      // MHT-CET & STATE CET
+      {
+        id: 'mhtcet-photo',
+        category: 'cet',
+        tag: 'MHT-CET / CET Cell',
+        name: 'MHT-CET — Applicant Photograph',
+        specText: '200 × 230 px • JPG • 15 KB to 50 KB',
+        width: 200,
+        height: 230,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'mht-cet-photo.jpg'
+      },
+      {
+        id: 'mhtcet-sign',
+        category: 'cet',
+        tag: 'MHT-CET / CET Cell',
+        name: 'MHT-CET — Candidate Signature',
+        specText: '200 × 100 px • JPG • 5 KB to 20 KB',
+        width: 200,
+        height: 100,
+        maxKB: 19,
+        outputType: 'jpg',
+        filename: 'mht-cet-signature.jpg'
+      },
+      {
+        id: 'mhtcet-doc-pdf',
+        category: 'cet',
+        tag: 'MHT-CET / CAP Round',
+        name: 'MHT-CET — Caste / Domicile / NCL PDF',
+        specText: 'A4 Document • PDF Format • Max 300 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 290,
+        outputType: 'pdf',
+        filename: 'mht-cet-document.pdf'
+      },
+      {
+        id: 'mhtcet-marksheet-pdf',
+        category: 'cet',
+        tag: 'MHT-CET / CAP Round',
+        name: 'MHT-CET — 10th / 12th Marksheet PDF',
+        specText: 'A4 Document • PDF Format • Max 500 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 480,
+        outputType: 'pdf',
+        filename: 'mht-cet-marksheet.pdf'
+      },
+
+      // NTA EXAMS: JEE MAIN, NEET UG, CUET, GATE
+      {
+        id: 'jee-photo',
+        category: 'nta',
+        tag: 'JEE Main / NTA',
+        name: 'JEE Main — Passport Photo',
+        specText: '275 × 355 px (3.5 × 4.5 cm) • JPG • 10–200 KB',
+        width: 275,
+        height: 355,
+        maxKB: 185,
+        outputType: 'jpg',
+        filename: 'jee-main-photo.jpg'
+      },
+      {
+        id: 'jee-sign',
+        category: 'nta',
+        tag: 'JEE Main / NTA',
+        name: 'JEE Main — Candidate Signature',
+        specText: '275 × 118 px (3.5 × 1.5 cm) • JPG • 4–30 KB',
+        width: 275,
+        height: 118,
+        maxKB: 28,
+        outputType: 'jpg',
+        filename: 'jee-main-signature.jpg'
+      },
+      {
+        id: 'jee-cert-pdf',
+        category: 'nta',
+        tag: 'JEE Main / NTA',
+        name: 'JEE Main — Category / Class 10 PDF',
+        specText: 'A4 Document • PDF Format • 50–300 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 285,
+        outputType: 'pdf',
+        filename: 'jee-main-certificate.pdf'
+      },
+      {
+        id: 'neet-passport',
+        category: 'nta',
+        tag: 'NEET UG / NTA',
+        name: 'NEET UG — Passport Size Photo',
+        specText: '275 × 355 px (3.5 × 4.5 cm) • JPG • 10–200 KB',
+        width: 275,
+        height: 355,
+        maxKB: 185,
+        outputType: 'jpg',
+        filename: 'neet-ug-passport-photo.jpg'
+      },
+      {
+        id: 'neet-postcard',
+        category: 'nta',
+        tag: 'NEET UG / NTA',
+        name: 'NEET UG — Postcard Photo (4" × 6")',
+        specText: '800 × 1200 px (4 × 6 inch) • JPG • 10–200 KB',
+        width: 800,
+        height: 1200,
+        maxKB: 190,
+        outputType: 'jpg',
+        filename: 'neet-ug-postcard-photo.jpg'
+      },
+      {
+        id: 'neet-sign',
+        category: 'nta',
+        tag: 'NEET UG / NTA',
+        name: 'NEET UG — Signature & Thumb Impression',
+        specText: '275 × 118 px • JPG • 4–30 KB',
+        width: 275,
+        height: 118,
+        maxKB: 28,
+        outputType: 'jpg',
+        filename: 'neet-ug-signature.jpg'
+      },
+      {
+        id: 'neet-doc-pdf',
+        category: 'nta',
+        tag: 'NEET UG / NTA',
+        name: 'NEET UG — Category / PwBD / Class 10 PDF',
+        specText: 'A4 Document • PDF Format • 50–300 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 285,
+        outputType: 'pdf',
+        filename: 'neet-ug-certificate.pdf'
+      },
+      {
+        id: 'cuet-photo',
+        category: 'nta',
+        tag: 'CUET UG / PG',
+        name: 'CUET — Candidate Photograph',
+        specText: '275 × 355 px • JPG • 10–200 KB',
+        width: 275,
+        height: 355,
+        maxKB: 185,
+        outputType: 'jpg',
+        filename: 'cuet-photo.jpg'
+      },
+      {
+        id: 'gate-photo',
+        category: 'nta',
+        tag: 'GATE / IIT',
+        name: 'GATE — Candidate Photograph',
+        specText: '480 × 640 px • JPG • 5–200 KB',
+        width: 480,
+        height: 640,
+        maxKB: 185,
+        outputType: 'jpg',
+        filename: 'gate-photo.jpg'
+      },
+      {
+        id: 'gate-sign',
+        category: 'nta',
+        tag: 'GATE / IIT',
+        name: 'GATE — Candidate Signature',
+        specText: '560 × 160 px • JPG • 5–150 KB',
+        width: 560,
+        height: 160,
+        maxKB: 140,
+        outputType: 'jpg',
+        filename: 'gate-signature.jpg'
+      },
+
+      // UNIVERSITY & SCHOLARSHIP PORTALS
+      {
+        id: 'mahadbt-doc',
+        category: 'univ',
+        tag: 'MahaDBT Scholarship',
+        name: 'MahaDBT — Income / Caste / Marksheet PDF',
+        specText: 'A4 Scan • PDF Format • Max 250 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 240,
+        outputType: 'pdf',
+        filename: 'mahadbt-document.pdf'
+      },
+      {
+        id: 'mahadbt-photo',
+        category: 'univ',
+        tag: 'MahaDBT Scholarship',
+        name: 'MahaDBT — Student Profile Photo',
+        specText: '200 × 230 px • JPG • Max 50 KB',
+        width: 200,
+        height: 230,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'mahadbt-photo.jpg'
+      },
+      {
+        id: 'univ-admission-photo',
+        category: 'univ',
+        tag: 'University Portal',
+        name: 'SPPU / Mumbai / DBATU — Admission Photo',
+        specText: '200 × 230 px • JPG • Max 50 KB',
+        width: 200,
+        height: 230,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'university-admission-photo.jpg'
+      },
+      {
+        id: 'univ-admission-sign',
+        category: 'univ',
+        tag: 'University Portal',
+        name: 'SPPU / Mumbai / DBATU — Signature',
+        specText: '200 × 80 px • JPG • Max 30 KB',
+        width: 200,
+        height: 80,
+        maxKB: 28,
+        outputType: 'jpg',
+        filename: 'university-signature.jpg'
+      },
+      {
+        id: 'univ-lc-tc-pdf',
+        category: 'univ',
+        tag: 'University Portal',
+        name: 'College Admission — LC / TC / Marksheet PDF',
+        specText: 'A4 Document • PDF Format • Max 300 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 290,
+        outputType: 'pdf',
+        filename: 'college-admission-document.pdf'
+      },
+      {
+        id: 'nsp-doc-pdf',
+        category: 'univ',
+        tag: 'National Scholarship',
+        name: 'NSP — Bonafide / Income Document PDF',
+        specText: 'A4 Document • PDF Format • Max 200 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 195,
+        outputType: 'pdf',
+        filename: 'nsp-scholarship-doc.pdf'
+      },
+
+      // UPSC / SSC / BANKING / RAILWAY
+      {
+        id: 'upsc-photo',
+        category: 'govt',
+        tag: 'UPSC CSE / NDA / CDS',
+        name: 'UPSC — Candidate Photograph',
+        specText: '350 × 350 px (min 350×350) • JPG • 20–300 KB',
+        width: 400,
+        height: 400,
+        maxKB: 180,
+        outputType: 'jpg',
+        filename: 'upsc-photo.jpg'
+      },
+      {
+        id: 'upsc-sign',
+        category: 'govt',
+        tag: 'UPSC CSE / NDA / CDS',
+        name: 'UPSC — Candidate Signature',
+        specText: '350 × 150 px • JPG • 20–300 KB',
+        width: 350,
+        height: 150,
+        maxKB: 120,
+        outputType: 'jpg',
+        filename: 'upsc-signature.jpg'
+      },
+      {
+        id: 'upsc-id-pdf',
+        category: 'govt',
+        tag: 'UPSC Portal',
+        name: 'UPSC — Photo Identity Card PDF',
+        specText: 'A4 Document • PDF Format • 20–300 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 280,
+        outputType: 'pdf',
+        filename: 'upsc-photo-id.pdf'
+      },
+      {
+        id: 'ssc-photo',
+        category: 'govt',
+        tag: 'SSC CGL / CHSL / GD',
+        name: 'SSC — Candidate Photograph',
+        specText: '350 × 450 px (3.5 × 4.5 cm) • JPG • 20–50 KB',
+        width: 350,
+        height: 450,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'ssc-photo.jpg'
+      },
+      {
+        id: 'ssc-sign',
+        category: 'govt',
+        tag: 'SSC CGL / CHSL / GD',
+        name: 'SSC — Candidate Signature',
+        specText: '400 × 200 px (4.0 × 2.0 cm) • JPG • 10–20 KB',
+        width: 400,
+        height: 200,
+        maxKB: 19,
+        outputType: 'jpg',
+        filename: 'ssc-signature.jpg'
+      },
+      {
+        id: 'ibps-photo',
+        category: 'govt',
+        tag: 'IBPS / SBI Banking',
+        name: 'IBPS / SBI — Applicant Photograph',
+        specText: '200 × 230 px • JPG • 20–50 KB',
+        width: 200,
+        height: 230,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'ibps-sbi-photo.jpg'
+      },
+      {
+        id: 'ibps-sign',
+        category: 'govt',
+        tag: 'IBPS / SBI Banking',
+        name: 'IBPS / SBI — Signature & Thumb',
+        specText: '140 × 60 px • JPG • 10–20 KB',
+        width: 140,
+        height: 60,
+        maxKB: 19,
+        outputType: 'jpg',
+        filename: 'ibps-sbi-signature.jpg'
+      },
+      {
+        id: 'ibps-declaration',
+        category: 'govt',
+        tag: 'IBPS / SBI Banking',
+        name: 'IBPS / SBI — Hand-Written Declaration',
+        specText: '800 × 400 px • JPG • 50–100 KB',
+        width: 800,
+        height: 400,
+        maxKB: 95,
+        outputType: 'jpg',
+        filename: 'ibps-declaration.jpg'
+      },
+      {
+        id: 'rrb-photo',
+        category: 'govt',
+        tag: 'RRB Railway',
+        name: 'RRB Railway — Candidate Photo',
+        specText: '350 × 450 px • JPG • 30–70 KB',
+        width: 350,
+        height: 450,
+        maxKB: 65,
+        outputType: 'jpg',
+        filename: 'rrb-railway-photo.jpg'
+      },
+
+      // PAN CARD, PASSPORT & DRIVING LICENCE
+      {
+        id: 'nsdl-photo',
+        category: 'pan',
+        tag: 'NSDL PAN Card',
+        name: 'NSDL PAN Card — Applicant Photo',
+        specText: '200 × 200 px (2.5 × 3.5 cm) • JPG • Max 50 KB',
+        width: 200,
+        height: 200,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'nsdl-pan-photo.jpg'
+      },
+      {
+        id: 'nsdl-sign',
+        category: 'pan',
+        tag: 'NSDL PAN Card',
+        name: 'NSDL PAN Card — Signature',
+        specText: '200 × 100 px (2 × 4.5 cm) • JPG • Max 50 KB',
+        width: 200,
+        height: 100,
+        maxKB: 48,
+        outputType: 'jpg',
+        filename: 'nsdl-pan-signature.jpg'
+      },
+      {
+        id: 'uti-photo',
+        category: 'pan',
+        tag: 'UTIITSL PAN',
+        name: 'UTI PAN — Applicant Photo',
+        specText: '213 × 213 px (300 DPI) • JPG • Max 30 KB',
+        width: 213,
+        height: 213,
+        maxKB: 29,
+        outputType: 'jpg',
+        filename: 'uti-pan-photo.jpg'
+      },
+      {
+        id: 'pan-doc-pdf',
+        category: 'pan',
+        tag: 'PAN Document',
+        name: 'PAN Supporting Document (Aadhaar / ID)',
+        specText: 'A4 Page • PDF Format • Max 200 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 195,
+        outputType: 'pdf',
+        filename: 'pan-supporting-document.pdf'
+      },
+      {
+        id: 'passport-seva',
+        category: 'pan',
+        tag: 'Passport Seva',
+        name: 'Passport Seva — Digital Photo',
+        specText: '413 × 531 px (35 × 45 mm) • JPG • Max 100 KB',
+        width: 413,
+        height: 531,
+        maxKB: 95,
+        outputType: 'jpg',
+        filename: 'passport-seva-photo.jpg'
+      },
+      {
+        id: 'sarathi-dl-photo',
+        category: 'pan',
+        tag: 'Sarathi RTO / DL',
+        name: 'Driving Licence — Applicant Photo & Sign',
+        specText: '200 × 230 px • JPG • Max 20 KB',
+        width: 200,
+        height: 230,
+        maxKB: 19,
+        outputType: 'jpg',
+        filename: 'sarathi-rto-photo.jpg'
+      },
+      {
+        id: 'sarathi-dl-pdf',
+        category: 'pan',
+        tag: 'Sarathi RTO / DL',
+        name: 'Driving Licence — Age / Address Proof PDF',
+        specText: 'A4 Document • PDF Format • Max 200 KB',
+        width: 1240,
+        height: 1754,
+        maxKB: 195,
+        outputType: 'pdf',
+        filename: 'sarathi-rto-document.pdf'
+      }
+    ];
+
+    let activeCategory = 'all';
+    let activePreset = PORTAL_PRESETS[0];
+    let ptUploadedFile = null;
+    let ptSourceCanvases = [];
+    let ptOrigBytes = 0;
+
+    function renderPresetCards() {
+      const grid = document.getElementById('presetGrid');
+      const query = (document.getElementById('presetSearchInput').value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = PORTAL_PRESETS.filter(p => {
+        const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchesSearch =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.tag.toLowerCase().includes(query) ||
+          p.specText.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById('presetCountLabel').textContent = `Showing ${filtered.length} preset(s)`;
+
+      if (!filtered.length) {
+        grid.innerHTML =
+          '<div style="grid-column:1/-1; padding:1rem; color:var(--text-secondary); font-size:0.9rem;">No matching form preset found. Try searching "CET", "NEET", "JEE", "PAN", "UPSC", or use Tab 2 for custom KB sizing.</div>';
+        return;
+      }
+
+      filtered.forEach(preset => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'preset-card' + (preset.id === activePreset.id ? ' selected' : '');
+        card.onclick = () => selectPortalPreset(preset.id);
+        const fmtClass = preset.outputType === 'jpg' ? 'preset-fmt jpg' : 'preset-fmt';
+        card.innerHTML = `
+          <div class="preset-top">
+            <span class="preset-tag">${preset.tag}</span>
+            <span class="${fmtClass}">${preset.outputType.toUpperCase()}</span>
+          </div>
+          <span class="preset-name">${preset.name}</span>
+          <span class="preset-spec">${preset.specText}</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterPresets(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('#portalFilters .filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderPresetCards();
+    }
+
+    function selectPortalPreset(presetId) {
+      const found = PORTAL_PRESETS.find(p => p.id === presetId);
+      if (!found) return;
+      activePreset = found;
+
+      document.getElementById('bannerTitle').textContent = found.name;
+      document.getElementById('bannerSpecs').textContent = found.specText;
+      renderPresetCards();
+
+      if (ptSourceCanvases.length > 0) {
+        processPortalPreset();
+      }
+    }
+
+    document.getElementById('ptFile').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+      ptUploadedFile = file;
+      ptOrigBytes = file.size;
+      document.getElementById('ptFileStatus').textContent = `Loading ${file.name}...`;
+
+      try {
+        if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+          ptSourceCanvases = await pdfFileToCanvases(file);
+          document.getElementById('ptFileStatus').textContent =
+            `Loaded PDF: ${file.name} (${ptSourceCanvases.length} page(s), ${formatKB(file.size)})`;
+        } else {
+          const img = await fileToImage(file);
+          const c = document.createElement('canvas');
+          c.width = img.width;
+          c.height = img.height;
+          c.getContext('2d').drawImage(img, 0, 0);
+          ptSourceCanvases = [c];
+          document.getElementById('ptFileStatus').textContent =
+            `Loaded Image: ${file.name} (${img.width} × ${img.height} px, ${formatKB(file.size)})`;
+        }
+        processPortalPreset();
+      } catch (err) {
+        alert('Could not read the selected file. Please try a valid JPG, PNG, or PDF.');
+      }
+    });
+
+    function compressCanvasToTargetKB(canvas, maxKB) {
+      let minQ = 0.05;
+      let maxQ = 0.96;
+      let bestUrl = canvas.toDataURL('image/jpeg', minQ);
+
+      for (let i = 0; i < 9; i++) {
+        const midQ = (minQ + maxQ) / 2;
+        const candidate = canvas.toDataURL('image/jpeg', midQ);
+        const kb = dataUrlByteSize(candidate) / 1024;
+        if (kb <= maxKB) {
+          bestUrl = candidate;
+          minQ = midQ;
+        } else {
+          maxQ = midQ;
+        }
+      }
+      return bestUrl;
+    }
+
+    async function processPortalPreset() {
+      if (!ptSourceCanvases.length) {
+        alert('Please upload a photo, signature, or PDF document first.');
+        return;
+      }
+
+      const preset = activePreset;
+      const firstCanvas = ptSourceCanvases[0];
+
+      if (preset.outputType === 'jpg') {
+        const canvas = document.createElement('canvas');
+        canvas.width = preset.width;
+        canvas.height = preset.height;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, preset.width, preset.height);
+
+        const scale = Math.min(preset.width / firstCanvas.width, preset.height / firstCanvas.height);
+        const drawW = firstCanvas.width * scale;
+        const drawH = firstCanvas.height * scale;
+        const dx = (preset.width - drawW) / 2;
+        const dy = (preset.height - drawH) / 2;
+        ctx.drawImage(firstCanvas, dx, dy, drawW, drawH);
+
+        const finalUrl = compressCanvasToTargetKB(canvas, preset.maxKB);
+        const finalBytes = dataUrlByteSize(finalUrl);
+
+        document.getElementById('ptPreviewImg').src = finalUrl;
+        document.getElementById('ptStatsText').textContent =
+          `Ready for ${preset.tag} | ${preset.width} × ${preset.height} px | ${formatKB(ptOrigBytes)} → ${formatKB(finalBytes)} (Max: ${preset.maxKB} KB)`;
+
+        const dl = document.getElementById('ptDownloadBtn');
+        dl.href = finalUrl;
+        dl.download = preset.filename;
+        document.getElementById('ptResult').style.display = 'block';
+
+      } else if (preset.outputType === 'pdf') {
+        const { jsPDF } = window.jspdf;
+        const pageCount = ptSourceCanvases.length;
+        const perPageKB = Math.max(25, Math.floor((preset.maxKB - 15) / pageCount));
+        const maxSide = pageCount > 2 ? 1050 : 1350;
+
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pageW = pdf.internal.pageSize.getWidth() - 16;
+        const pageH = pdf.internal.pageSize.getHeight() - 16;
+        let firstPagePreview = '';
+
+        for (let idx = 0; idx < pageCount; idx++) {
+          if (idx > 0) pdf.addPage();
+          const src = ptSourceCanvases[idx];
+          const ratio = Math.min(1, maxSide / Math.max(src.width, src.height));
+          const cw = Math.round(src.width * ratio);
+          const ch = Math.round(src.height * ratio);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(src, 0, 0, cw, ch);
+
+          const compressedImgUrl = compressCanvasToTargetKB(canvas, perPageKB);
+          if (idx === 0) firstPagePreview = compressedImgUrl;
+
+          const fitScale = Math.min(pageW / cw, pageH / ch);
+          const pw = cw * fitScale;
+          const ph = ch * fitScale;
+          const px = (pdf.internal.pageSize.getWidth() - pw) / 2;
+          const py = (pdf.internal.pageSize.getHeight() - ph) / 2;
+
+          pdf.addImage(compressedImgUrl, 'JPEG', px, py, pw, ph);
+        }
+
+        const pdfBlob = pdf.output('blob');
+        const pdfUrl = URL.createObjectURL(pdfBlob);
+
+        document.getElementById('ptPreviewImg').src = firstPagePreview;
+        document.getElementById('ptStatsText').textContent =
+          `Ready for ${preset.tag} | ${pageCount} Page A4 PDF | ${formatKB(ptOrigBytes)} → ${formatKB(pdfBlob.size)} (Max: ${preset.maxKB} KB)`;
+
+        const dl = document.getElementById('ptDownloadBtn');
+        dl.href = pdfUrl;
+        dl.download = preset.filename;
+        document.getElementById('ptResult').style.display = 'block';
+      }
+    }
+
+    renderPresetCards();
+
+    /* ============================================================
+       2. CUSTOM RESIZE & EXACT KB COMPRESSOR
+    ============================================================ */
+    let rsOriginalImg = null;
+    let rsOriginalBytes = 0;
+
+    document.getElementById('rsFile').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+      rsOriginalBytes = file.size;
+      rsOriginalImg = await fileToImage(file);
+      document.getElementById('rsWidth').value = rsOriginalImg.width;
+      document.getElementById('rsHeight').value = rsOriginalImg.height;
+      document.getElementById('rsPreset').value = 'custom';
+      document.getElementById('rsFileStatus').textContent =
+        `Loaded: ${file.name} (${rsOriginalImg.width} × ${rsOriginalImg.height} px, ${formatKB(file.size)})`;
+    });
+
+    function applyResizePreset() {
+      const val = document.getElementById('rsPreset').value;
+      if (val === 'custom') return;
+      const [w, h] = val.split('x').map(Number);
+      document.getElementById('rsWidth').value = w;
+      document.getElementById('rsHeight').value = h;
+    }
+
+    function syncAspect(changedAxis) {
+      if (!rsOriginalImg || !document.getElementById('rsLockRatio').checked) return;
+      const ratio = rsOriginalImg.width / rsOriginalImg.height;
+      if (changedAxis === 'w') {
+        const w = parseInt(document.getElementById('rsWidth').value, 10);
+        if (w > 0) document.getElementById('rsHeight').value = Math.round(w / ratio);
+      } else {
+        const h = parseInt(document.getElementById('rsHeight').value, 10);
+        if (h > 0) document.getElementById('rsWidth').value = Math.round(h * ratio);
+      }
+    }
+
+    async function runResize() {
+      if (!rsOriginalImg) {
+        alert('Please select an image file first.');
+        return;
+      }
+      const w = parseInt(document.getElementById('rsWidth').value, 10) || rsOriginalImg.width;
+      const h = parseInt(document.getElementById('rsHeight').value, 10) || rsOriginalImg.height;
+      const format = document.getElementById('rsFormat').value;
+      const targetKB = parseFloat(document.getElementById('rsTargetKB').value);
+      let quality = parseInt(document.getElementById('rsQuality').value, 10) / 100;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(rsOriginalImg, 0, 0, w, h);
+
+      let outputDataUrl = '';
+
+      if (!isNaN(targetKB) && targetKB > 0 && format !== 'image/png') {
+        let minQ = 0.05;
+        let maxQ = 0.98;
+        let bestUrl = canvas.toDataURL(format, minQ);
+
+        for (let step = 0; step < 8; step++) {
+          const midQ = (minQ + maxQ) / 2;
+          const candidate = canvas.toDataURL(format, midQ);
+          const kb = dataUrlByteSize(candidate) / 1024;
+          if (kb <= targetKB) {
+            bestUrl = candidate;
+            minQ = midQ;
+          } else {
+            maxQ = midQ;
+          }
+        }
+        outputDataUrl = bestUrl;
+      } else {
+        outputDataUrl = canvas.toDataURL(format, quality);
+      }
+
+      const finalBytes = dataUrlByteSize(outputDataUrl);
+      const ext = format.split('/')[1];
+
+      document.getElementById('rsPreviewImg').src = outputDataUrl;
+      document.getElementById('rsStatsText').textContent =
+        `Output: ${w} × ${h} px | Original: ${formatKB(rsOriginalBytes)} → New: ${formatKB(finalBytes)}`;
+
+      const dlBtn = document.getElementById('rsDownloadBtn');
+      dlBtn.href = outputDataUrl;
+      dlBtn.download = `resized-${w}x${h}.${ext}`;
+      document.getElementById('rsResult').style.display = 'block';
+    }
+
+    /* ============================================================
+       3. PASSPORT & ID PHOTO STUDIO
+    ============================================================ */
+    let ppSourceImg = null;
+
+    document.getElementById('ppFile').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+      ppSourceImg = await fileToImage(file);
+      document.getElementById('ppFileStatus').textContent = `Loaded: ${file.name}`;
+      renderPassport();
+    });
+
+    function renderPassport() {
+      if (!ppSourceImg) return;
+      const [pw, ph] = document.getElementById('ppStandard').value.split('x').map(Number);
+      const layout = document.getElementById('ppLayout').value;
+      const bg = document.getElementById('ppBgColor').value;
+      const zoom = parseInt(document.getElementById('ppZoom').value, 10) / 100;
+      const offsetY = parseInt(document.getElementById('ppOffsetY').value, 10);
+
+      const tile = document.createElement('canvas');
+      tile.width = pw;
+      tile.height = ph;
+      const tctx = tile.getContext('2d');
+      tctx.fillStyle = bg;
+      tctx.fillRect(0, 0, pw, ph);
+
+      const baseScale = Math.max(pw / ppSourceImg.width, ph / ppSourceImg.height) * zoom;
+      const drawW = ppSourceImg.width * baseScale;
+      const drawH = ppSourceImg.height * baseScale;
+      const drawX = (pw - drawW) / 2;
+      const drawY = (ph - drawH) / 2 + offsetY;
+
+      tctx.drawImage(ppSourceImg, drawX, drawY, drawW, drawH);
+
+      tctx.strokeStyle = '#cbd5e1';
+      tctx.lineWidth = 3;
+      tctx.strokeRect(1.5, 1.5, pw - 3, ph - 3);
+
+      const outCanvas = document.getElementById('ppCanvas');
+      const octx = outCanvas.getContext('2d');
+
+      if (layout === 'single') {
+        outCanvas.width = pw;
+        outCanvas.height = ph;
+        octx.drawImage(tile, 0, 0);
+      } else {
+        const cols = layout === 'sheet8' ? 4 : 3;
+        const rows = 2;
+        const gap = 28;
+        outCanvas.width = cols * pw + (cols + 1) * gap;
+        outCanvas.height = rows * ph + (rows + 1) * gap;
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = gap + c * (pw + gap);
+            const y = gap + r * (ph + gap);
+            octx.drawImage(tile, x, y);
+          }
+        }
+      }
+
+      const dataUrl = outCanvas.toDataURL('image/jpeg', 0.95);
+      const dlBtn = document.getElementById('ppDownloadBtn');
+      dlBtn.href = dataUrl;
+      dlBtn.download = layout === 'single' ? 'passport-photo-300dpi.jpg' : `passport-${layout}-300dpi.jpg`;
+      document.getElementById('ppStatsText').textContent =
+        `Canvas: ${outCanvas.width} × ${outCanvas.height} px (300 DPI Print Ready)`;
+      document.getElementById('ppResult').style.display = 'block';
+    }
+
+    /* ============================================================
+       4. INTERACTIVE CROP, ROTATE & FLIP
+    ============================================================ */
+    let crWorkingCanvas = document.createElement('canvas');
+    let crSelection = null;
+    let isDraggingCrop = false;
+    let dragStart = { x: 0, y: 0 };
+
+    const cropCanvas = document.getElementById('cropCanvas');
+    const cropCtx = cropCanvas.getContext('2d');
+
+    document.getElementById('crFile').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+      const img = await fileToImage(file);
+      crWorkingCanvas.width = img.width;
+      crWorkingCanvas.height = img.height;
+      crWorkingCanvas.getContext('2d').drawImage(img, 0, 0);
+      crSelection = null;
+
+      document.getElementById('crFileStatus').textContent = `Loaded: ${file.name} (${img.width} × ${img.height} px)`;
+      document.getElementById('cropStage').style.display = 'block';
+      document.getElementById('crResult').style.display = 'none';
+      drawCropWorkspace();
+    });
+
+    function drawCropWorkspace() {
+      cropCanvas.width = crWorkingCanvas.width;
+      cropCanvas.height = crWorkingCanvas.height;
+      cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+      cropCtx.drawImage(crWorkingCanvas, 0, 0);
+
+      if (crSelection && crSelection.w > 4 && crSelection.h > 4) {
+        cropCtx.fillStyle = 'rgba(15, 23, 42, 0.48)';
+        cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+
+        cropCtx.drawImage(
+          crWorkingCanvas,
+          crSelection.x, crSelection.y, crSelection.w, crSelection.h,
+          crSelection.x, crSelection.y, crSelection.w, crSelection.h
+        );
+
+        cropCtx.strokeStyle = '#38bdf8';
+        cropCtx.lineWidth = Math.max(2, Math.round(cropCanvas.width / 300));
+        cropCtx.strokeRect(crSelection.x, crSelection.y, crSelection.w, crSelection.h);
+      }
+    }
+
+    function getCanvasPointerPos(e) {
+      const rect = cropCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const scaleX = cropCanvas.width / rect.width;
+      const scaleY = cropCanvas.height / rect.height;
+      return {
+        x: Math.max(0, Math.min(cropCanvas.width, (clientX - rect.left) * scaleX)),
+        y: Math.max(0, Math.min(cropCanvas.height, (clientY - rect.top) * scaleY))
+      };
+    }
+
+    cropCanvas.addEventListener('mousedown', e => {
+      isDraggingCrop = true;
+      dragStart = getCanvasPointerPos(e);
+      crSelection = { x: dragStart.x, y: dragStart.y, w: 0, h: 0 };
+    });
+
+    cropCanvas.addEventListener('mousemove', e => {
+      if (!isDraggingCrop) return;
+      const pos = getCanvasPointerPos(e);
+      crSelection = {
+        x: Math.min(dragStart.x, pos.x),
+        y: Math.min(dragStart.y, pos.y),
+        w: Math.abs(pos.x - dragStart.x),
+        h: Math.abs(pos.y - dragStart.y)
+      };
+      drawCropWorkspace();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDraggingCrop = false;
+    });
+
+    cropCanvas.addEventListener('touchstart', e => {
+      e.preventDefault();
+      isDraggingCrop = true;
+      dragStart = getCanvasPointerPos(e);
+      crSelection = { x: dragStart.x, y: dragStart.y, w: 0, h: 0 };
+    }, { passive: false });
+
+    cropCanvas.addEventListener('touchmove', e => {
+      if (!isDraggingCrop) return;
+      e.preventDefault();
+      const pos = getCanvasPointerPos(e);
+      crSelection = {
+        x: Math.min(dragStart.x, pos.x),
+        y: Math.min(dragStart.y, pos.y),
+        w: Math.abs(pos.x - dragStart.x),
+        h: Math.abs(pos.y - dragStart.y)
+      };
+      drawCropWorkspace();
+    }, { passive: false });
+
+    cropCanvas.addEventListener('touchend', () => {
+      isDraggingCrop = false;
+    });
+
+    function transformCropImage(action) {
+      if (!crWorkingCanvas.width) return;
+      const temp = document.createElement('canvas');
+      const tctx = temp.getContext('2d');
+
+      if (action === 'rotateR' || action === 'rotateL') {
+        temp.width = crWorkingCanvas.height;
+        temp.height = crWorkingCanvas.width;
+        tctx.translate(temp.width / 2, temp.height / 2);
+        tctx.rotate(action === 'rotateR' ? Math.PI / 2 : -Math.PI / 2);
+        tctx.drawImage(crWorkingCanvas, -crWorkingCanvas.width / 2, -crWorkingCanvas.height / 2);
+      } else {
+        temp.width = crWorkingCanvas.width;
+        temp.height = crWorkingCanvas.height;
+        tctx.translate(action === 'flipH' ? temp.width : 0, action === 'flipV' ? temp.height : 0);
+        tctx.scale(action === 'flipH' ? -1 : 1, action === 'flipV' ? -1 : 1);
+        tctx.drawImage(crWorkingCanvas, 0, 0);
+      }
+
+      crWorkingCanvas = temp;
+      crSelection = null;
+      drawCropWorkspace();
+    }
+
+    function resetCropSelection() {
+      crSelection = null;
+      drawCropWorkspace();
+    }
+
+    function applyCropExport() {
+      if (!crWorkingCanvas.width) {
+        alert('Please upload an image first.');
+        return;
+      }
+      const area = (crSelection && crSelection.w > 5 && crSelection.h > 5)
+        ? crSelection
+        : { x: 0, y: 0, w: crWorkingCanvas.width, h: crWorkingCanvas.height };
+
+      const out = document.createElement('canvas');
+      out.width = Math.round(area.w);
+      out.height = Math.round(area.h);
+      out.getContext('2d').drawImage(
+        crWorkingCanvas,
+        area.x, area.y, area.w, area.h,
+        0, 0, out.width, out.height
+      );
+
+      const url = out.toDataURL('image/png');
+      document.getElementById('crPreviewImg').src = url;
+      document.getElementById('crStatsText').textContent = `Cropped Dimensions: ${out.width} × ${out.height} px`;
+      document.getElementById('crDownloadBtn').href = url;
+      document.getElementById('crResult').style.display = 'block';
+    }
+
+    /* ============================================================
+       5. FORMAT CONVERTER
+    ============================================================ */
+    let cvSourceImg = null;
+    let cvOrigName = 'image';
+    let cvOrigSize = 0;
+
+    document.getElementById('cvFile').addEventListener('change', async function () {
+      const file = this.files[0];
+      if (!file) return;
+      cvSourceImg = await fileToImage(file);
+      cvOrigName = file.name.replace(/\.[^/.]+$/, '');
+      cvOrigSize = file.size;
+      document.getElementById('cvFileStatus').textContent = `Loaded: ${file.name} (${formatKB(file.size)})`;
+    });
+
+    function runConvert() {
+      if (!cvSourceImg) {
+        alert('Please choose an image file first.');
+        return;
+      }
+      const format = document.getElementById('cvFormat').value;
+      const quality = parseInt(document.getElementById('cvQuality').value, 10) / 100;
+      const ext = format.split('/')[1];
+
+      const canvas = document.createElement('canvas');
+      canvas.width = cvSourceImg.width;
+      canvas.height = cvSourceImg.height;
+      const ctx = canvas.getContext('2d');
+      if (format === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(cvSourceImg, 0, 0);
+
+      const url = canvas.toDataURL(format, quality);
+      const newSize = dataUrlByteSize(url);
+
+      document.getElementById('cvStatsText').textContent =
+        `Converted to ${ext.toUpperCase()} | ${formatKB(cvOrigSize)} → ${formatKB(newSize)}`;
+      const dl = document.getElementById('cvDownloadBtn');
+      dl.href = url;
+      dl.download = `${cvOrigName}.${ext}`;
+      document.getElementById('cvResult').style.display = 'block';
+    }
+
+    /* ============================================================
+       6. MULTI-IMAGE TO PDF BUILDER
+    ============================================================ */
+    let pdfQueue = [];
+
+    document.getElementById('pdfFiles').addEventListener('change', function () {
+      if (!this.files.length) return;
+      for (const f of this.files) {
+        pdfQueue.push(f);
+      }
+      renderPDFQueue();
+      this.value = '';
+    });
+
+    function renderPDFQueue() {
+      const list = document.getElementById('pdfList');
+      list.innerHTML = '';
+      document.getElementById('pdfFileStatus').textContent =
+        pdfQueue.length ? `${pdfQueue.length} page(s) queued for PDF` : '';
+
+      pdfQueue.forEach((file, idx) => {
+        const li = document.createElement('li');
+        li.className = 'pdf-item';
+        li.innerHTML = `
+          <span><strong>Page ${idx + 1}:</strong> ${file.name} (${formatKB(file.size)})</span>
+          <div class="pdf-item-actions">
+            <button class="mini-btn" onclick="movePDFItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>Up</button>
+            <button class="mini-btn" onclick="movePDFItem(${idx}, 1)" ${idx === pdfQueue.length - 1 ? 'disabled' : ''}>Down</button>
+            <button class="mini-btn" onclick="removePDFItem(${idx})">Remove</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function movePDFItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= pdfQueue.length) return;
+      [pdfQueue[index], pdfQueue[target]] = [pdfQueue[target], pdfQueue[index]];
+      renderPDFQueue();
+    }
+
+    function removePDFItem(index) {
+      pdfQueue.splice(index, 1);
+      renderPDFQueue();
+    }
+
+    function clearPDFList() {
+      pdfQueue = [];
+      renderPDFQueue();
+    }
+
+    async function buildPDF() {
+      if (!pdfQueue.length) {
+        alert('Please add at least one image before generating a PDF.');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const orientation = document.getElementById('pdfOrientation').value;
+      const margin = parseInt(document.getElementById('pdfMargin').value, 10);
+      const rawName = document.getElementById('pdfFilename').value.trim() || 'compiled-document';
+      const safeName = rawName.endsWith('.pdf') ? rawName : `${rawName}.pdf`;
+
+      const pdf = new jsPDF(orientation, 'mm', 'a4');
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const usableW = pageW - margin * 2;
+      const usableH = pageH - margin * 2;
+
+      for (let i = 0; i < pdfQueue.length; i++) {
+        if (i > 0) pdf.addPage();
+        const img = await fileToImage(pdfQueue[i]);
+
+        const scale = Math.min(usableW / img.width, usableH / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const x = (pageW - drawW) / 2;
+        const y = (pageH - drawH) / 2;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', x, y, drawW, drawH);
+      }
+
+      pdf.save(safeName);
+    }
+  </script>
+</body>
+</html>
